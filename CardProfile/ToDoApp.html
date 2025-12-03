@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+        }
+        
+        .addarea {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        #newTask {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+        
+        #addTask {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+        
+        .taskbox {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .taktest{
+            font-size: 18px;
+        }
+        
+        .remove {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>My To-Do List</h1>
+    
+    <div class="addarea">
+        <input type="text" id="newTask" placeholder="Write your task here">
+        <button id="addTask">Add Task</button>
+    </div>
+    
+    <ul id="allTasks"></ul>
+
+    <script>
+        // Get the input box
+        let inputBox = document.getElementById('newTask');
+        
+        // Get the add button
+        let addButton = document.getElementById('addTask');
+        
+        // Get the list where tasks will go
+        let taskList = document.getElementById('allTasks');
+        
+        // When add button is clicked
+        addButton.onclick = function() {
+            // Get what user typed
+            let userTask = inputBox.value;
+            
+            // Create new task item
+            let newItem = document.createElement('li');
+            newItem.className = 'taskbox';
+            
+            // Add the task text
+            let taskContent = document.createElement('span');
+            taskContent.className = 'task-text';
+            taskContent.textContent = userTask;
+            
+            // Add remove button
+            let removeButton = document.createElement('button');
+            removeButton.className = 'remove';
+            removeButton.textContent = 'Remove';
+            
+            // When remove button is clicked
+            removeButton.onclick = function() {
+                taskList.removeChild(newItem);
+            };
+            
+            // Put everything together
+            newItem.appendChild(taskContent);
+            newItem.appendChild(removeButton);
+            
+            // Add to the list
+            taskList.appendChild(newItem);
+            
+            // Clear the input box
+            inputBox.value = '';
+            inputBox.focus();
+        };
+        
+        // Also work when Enter key is pressed
+        inputBox.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addButton.onclick();
+            }
+        });
+    </script>
+</body>
+</html>

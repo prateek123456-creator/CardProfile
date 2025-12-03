@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+        
+     
+        .mainprofile {
+            width: 100%;
+            max-width: 350px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+        
+
+        .mainprofile:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+      
+        .profileimg {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f0f2f5;
+            margin: 0 auto 20px;
+            display: block;
+            transition: all 0.4s ease;
+        }
+        
+        .mainprofile:hover .profileimg {
+            transform: scale(1.05);
+            border-color: #4a6cf7;
+        }
+        
+ 
+        .name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .designation {
+            font-size: 16px;
+            color: #4a6cf7;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .bio {
+            color: #666;
+            line-height: 1.6;
+            font-size: 15px;
+            margin-bottom: 25px;
+            padding: 0 5px;
+        }
+        
+        .iconsocilmedias {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .iconsocilmedia {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .iconsocilmedia.facebook {
+            background-color: #3b5998;
+        }
+        
+        .iconsocilmedia.twitter {
+            background-color: #1da1f2;
+        }
+        
+        .iconsocilmedia.instagram {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+        }
+        
+        .iconsocilmedia.linkedin {
+            background-color: #0077b5;
+        }
+        
+        .iconsocilmedia:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            height: 4px;
+            width: 80px;
+            background: linear-gradient(to right, #4a6cf7, #6a11cb);
+            margin: 0 auto;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+        }
+        
+        .mainprofile:hover .footer {
+            width: 120px;
+        }
+        
+        @media (max-width: 400px) {
+            .mainprofile {
+                padding: 25px 20px;
+                max-width: 320px;
+            }
+            
+            .profileimg {
+                width: 110px;
+                height: 110px;
+            }
+            
+            .name {
+                font-size: 22px;
+            }
+            
+            .designation {
+                font-size: 15px;
+            }
+            
+            .bio {
+                font-size: 14px;
+            }
+            
+            .iconsocilmedia {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+        
+        @keyframes fadeOutIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .mainprofile {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="mainprofile">
+    
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" 
+             alt="Profile Picture" class="profileimg">
+        
+
+        <h1 class="name">Prateek Rathore </h1>
+        <p class="designation">Software Developer</p>
+     
+        <p class="bio">
+            Passionate about creating beautiful and functional web interfaces.I enjoy turning complex problems into simple intuitive designsCurrently specializing in responsive web applications.
+        </p>
+        
+        <div class="iconsocilmedias">
+            <a href="#" class="iconsocilmedia facebook" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="iconsocilmedia twitter" aria-label="Twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="iconsocilmedia instagram" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="iconsocilmedia linkedin" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+        </div>
+        
+        <div class="footer"></div>
+    </div>
+</body>
+</html>
